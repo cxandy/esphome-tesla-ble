@@ -1,0 +1,35 @@
+# Provisioning build of the Tesla Model Y phase 1 configuration.
+#
+# This variant is intended for a firmware built without home Wi-Fi credentials.
+# After flashing:
+#   1. Connect a phone to the fallback AP named "tesla-model-y".
+#   2. Open http://192.168.4.1/ and select the home Wi-Fi network.
+#   3. Add the device to Home Assistant with the API encryption key.
+#
+# VIN, BLE MAC, API key and OTA password are still compile-time values and must
+# be provided through secrets.yaml. They are not exposed by the captive portal.
+
+substitutions:
+  friendly_name: Tesla Model Y
+  device_name: tesla-model-y
+  device_description: Tesla Model Y Juniper BLE controller (Wi-Fi provisioned after flashing)
+  charging_amps_max: "32"
+
+  # Use this repository's audited component sources. The BLE library is pinned
+  # to the upstream tag that matches this checkout; do not follow HEAD.
+  tesla_ble_component: "components"
+  BLE_library: "https://github.com/PedroKTFC/tesla-ble.git#v2026.12.0"
+
+  # Secrets are intentionally only in secrets.yaml.
+  tesla_vin: !secret tesla_vin
+  ble_mac_address: !secret ble_mac_address
+
+packages:
+  base: !include packages/base-provision.yml
+  common: !include packages/common.yml
+  project: !include packages/project.yml
+  client: !include packages/client.yml
+
+api:
+  encryption:
+    key: !secret api_encryption_key
