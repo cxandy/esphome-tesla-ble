@@ -2119,7 +2119,7 @@ namespace esphome
           break;
         case VCSEC_VehicleSleepStatus_E_VEHICLE_SLEEP_STATUS_UNKNOWN:
         default:
-          publishSensor (BinarySensorId::IsAsleep, NAN);
+          invalidateBinarySensor (BinarySensorId::IsAsleep);
           break;
       } // switch vehicleSleepStatus
       switch (vehicleStatus.userPresence)
@@ -2132,7 +2132,7 @@ namespace esphome
           break;
         case VCSEC_UserPresence_E_VEHICLE_USER_PRESENCE_UNKNOWN:
         default:
-          publishSensor (BinarySensorId::IsUserPresent, NAN);
+          invalidateBinarySensor (BinarySensorId::IsUserPresent);
           break;
       } // switch userPresence
       switch (vehicleStatus.vehicleLockState)
@@ -2146,9 +2146,22 @@ namespace esphome
           publishSensor (BinarySensorId::IsUnlocked, false);
           break;
         default:
-          publishSensor (BinarySensorId::IsUnlocked, NAN);
+          invalidateBinarySensor (BinarySensorId::IsUnlocked);
           break;
       } // switch vehicleLockState
+      if (vehicleStatus.has_closureStatuses)
+      {
+        publishVCSECTextSensor (TextSensorId::FrontDriverDoorClosureState,
+                                closure_state_to_string (vehicleStatus.closureStatuses.frontDriverDoor));
+      }
+      else
+      {
+        /*
+        * TextSensor has no invalidate_state() in ESPHome 2026.11.x. Publish UNKNOWN
+        * explicitly so a stale CLOSED can never satisfy the phase 2 door gate.
+        */
+        publishVCSECTextSensor (TextSensorId::FrontDriverDoorClosureState, "UNKNOWN");
+      }
       if (vehicleStatus.vehicleSleepStatus == VCSEC_VehicleSleepStatus_E_VEHICLE_SLEEP_STATUS_AWAKE)
       {
         if (!binary_sensors_[static_cast<size_t>(BinarySensorId::IsChargeFlapOpen)]->has_state())

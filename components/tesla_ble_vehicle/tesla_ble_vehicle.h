@@ -254,6 +254,7 @@ namespace esphome
             LastUpdate,
             SoftwareUpdateState,
             SoftwareUpdateVersion,
+            FrontDriverDoorClosureState,
             Count
         };
         enum class NumericSensorId : uint8_t {
@@ -441,6 +442,10 @@ namespace esphome
             inline void publishSensor (BinarySensorId id, bool value) {
                 publish_if (binary_sensors_[static_cast<size_t>(id)], value);
             }
+            inline void invalidateBinarySensor (BinarySensorId id) {
+                auto *s = binary_sensors_[static_cast<size_t>(id)];
+                if (s) s->invalidate_state();
+            }
             inline void publishSensor (TextSensorId id, const std::string& value) {
                 publish_if (text_sensors_[static_cast<size_t>(id)], value);
                 /*
@@ -448,6 +453,13 @@ namespace esphome
                 * some sensors are set by the VCSEC system or just as diagnostics. Only text sensors are Infotainment only.
                 */
                 infotainment_state_unknown_ = false;
+            }
+            /*
+            * VCSEC text sensors must not clear infotainment_state_unknown_: otherwise a VCSEC
+            * status arriving after a BLE reconnect would suppress the "wake car" logic.
+            */
+            inline void publishVCSECTextSensor (TextSensorId id, const std::string& value) {
+                publish_if (text_sensors_[static_cast<size_t>(id)], value);
             }
             inline void publishSensor (NumericSensorId id, float value) {
                 publish_if (numeric_sensors_[static_cast<size_t>(id)], value);

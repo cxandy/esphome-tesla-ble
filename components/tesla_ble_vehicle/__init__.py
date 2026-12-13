@@ -64,6 +64,8 @@ SENSORS = {
         icon = "mdi:account-check", device_class = binary_sensor.DEVICE_CLASS_OCCUPANCY,),
     "is_charge_flap_open": binary (BinarySensorId.IsChargeFlapOpen,
         icon = "mdi:ev-plug-tesla", device_class = binary_sensor.DEVICE_CLASS_DOOR,),
+    "front_driver_door_closure_state": text (TextSensorId.FrontDriverDoorClosureState,
+        icon = "mdi:car-door-lock",),
     "is_boot_open": binary (BinarySensorId.IsBootOpen,
         icon = "mdi:car-back", device_class = binary_sensor.DEVICE_CLASS_DOOR,),
     "is_frunk_open": binary (BinarySensorId.IsFrunkOpen,

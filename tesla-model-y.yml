@@ -1,0 +1,35 @@
+# Tesla Model Y Juniper (2026, standard range) - phase 1
+#
+# Phase 1 is read-only monitoring:
+#   - BLE pairing and vehicle status
+#   - lock state, sleep/user presence, charge flap
+#   - shift state (P/R/N/D) when Infotainment is available
+#   - front driver door closure state (local component patch)
+#   - manual "Unlatch driver door" button, disabled by default
+#
+# No automatic unlatch logic is enabled in this file.
+
+substitutions:
+  friendly_name: Tesla Model Y
+  device_name: tesla-model-y
+  device_description: Tesla Model Y Juniper BLE controller
+  charging_amps_max: "32"
+
+  # Use this repository's audited component sources. The BLE library is pinned
+  # to the upstream tag that matches this checkout; do not follow HEAD.
+  tesla_ble_component: "components"
+  BLE_library: "https://github.com/PedroKTFC/tesla-ble.git#v2026.12.0"
+
+  # Secrets are intentionally only in secrets.yaml.
+  tesla_vin: !secret tesla_vin
+  ble_mac_address: !secret ble_mac_address
+
+packages:
+  base: !include packages/base.yml
+  common: !include packages/common.yml
+  project: !include packages/project.yml
+  client: !include packages/client.yml
+
+api:
+  encryption:
+    key: !secret api_encryption_key
