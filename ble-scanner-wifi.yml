@@ -1,0 +1,64 @@
+# Wireless BLE scanner for finding a Tesla vehicle BLE MAC address.
+#
+# Flash this to an ESP32, power it near the car, then connect your phone to
+# the Wi-Fi access point created by the ESP32:
+#   SSID: Tesla-BLE-Scanner
+#   Password: teslablescan
+#
+# Open http://192.168.4.1/ and tap Logs (or open http://192.168.4.1/logs).
+# Wake the car with the Tesla app and look for:
+#   Tesla found: MAC=AA:BB:CC:DD:EE:FF Name=S...
+#
+# No home Wi-Fi, API, VIN or OTA configuration is required.
+
+esphome:
+  name: tesla-ble-scanner-wifi
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+  level: INFO
+
+wifi:
+  ap:
+    ssid: "Tesla-BLE-Scanner"
+    password: "teslablescan"
+
+captive_portal:
+
+web_server:
+  port: 80
+  version: 3
+  local: true
+  log: true
+
+esp32_ble_tracker:
+  scan_parameters:
+    interval: 150ms
+    window: 150ms
+    active: true
+
+  on_ble_advertise:
+    then:
+      - lambda: |-
+          std::string name = x.get_name();
+          bool is_tesla_format = false;
+
+          if (name.rfind("Tesla ", 0) == 0 && name.length() == 12) {
+            is_tesla_format = true;
+            for (int i = 6; i < 12; ++i) {
+              if (!isdigit(name[i])) {
+                is_tesla_format = false;
+                break;
+              }
+            }
+          }
+
+          if (is_tesla_format ||
+              (!name.empty() && name.front() == 'S' && name.back() == 'C' && name.length() == 18)) {
+            ESP_LOGI("ble_adv", "Tesla found: MAC=%s Name=%s",
+              x.address_str().c_str(), name.c_str());
+          }
