@@ -2,12 +2,14 @@
 #
 # This variant is intended for a firmware built without home Wi-Fi credentials.
 # After flashing:
-#   1. Connect a phone to the fallback AP named "tesla-model-y".
+#   1. Connect a phone to the open fallback AP named "tesla-model-y".
 #   2. Open http://192.168.4.1/ and select the home Wi-Fi network.
 #   3. Add the device to Home Assistant with the API encryption key.
 #
-# VIN, BLE MAC, API key and OTA password are still compile-time values and must
-# be provided through secrets.yaml. They are not exposed by the captive portal.
+# VIN, BLE MAC and the API encryption key are compile-time values and must be
+# provided through secrets.yaml. They are not exposed by the captive portal.
+# OTA updates use the same API encryption key; there is no separate OTA
+# password.
 
 substitutions:
   friendly_name: Tesla Model Y

@@ -17,7 +17,9 @@ substitutions:
   tesla_ble_component: "github://PedroKTFC/esphome-tesla-ble"
   ble_presence_timeout: 30s
   ble_components: [tesla_ble_vehicle, tesla_ble_listener]
-  ota_mode: password
+  # OTA uploads are authenticated with the API encryption key. No separate
+  # OTA password is needed.
+  ota_mode: encryption
 
 esphome:
   project:
@@ -52,9 +54,9 @@ ota:
 
 wifi:
   # No station credentials: start the fallback AP immediately. The captive
-  # portal lets the user pick a network and enter its password.
+  # portal lets the user pick a network and enter its password. The AP itself
+  # is open (no password) because it only exists for local Wi-Fi setup.
   ap:
-    password: !secret wifi_hotspot_password
 
 captive_portal:
 
