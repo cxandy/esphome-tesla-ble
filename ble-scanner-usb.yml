@@ -1,0 +1,47 @@
+# USB BLE scanner for finding a Tesla vehicle BLE MAC address.
+#
+# Flash this to an ESP32, power it near the car, then open USB logs in
+# ESPHome Web (https://web.esphome.io) or a serial monitor.
+# Look for a line like:
+#   [I][ble_adv:...]: Tesla found: MAC=AA:BB:CC:DD:EE:FF Name=S...
+#
+# No Wi-Fi, API, VIN or OTA configuration is required.
+
+esphome:
+  name: tesla-ble-scanner
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+  level: INFO
+
+esp32_ble_tracker:
+  scan_parameters:
+    interval: 150ms
+    window: 150ms
+    active: true
+
+  on_ble_advertise:
+    then:
+      - lambda: |-
+          std::string name = x.get_name();
+          bool is_tesla_format = false;
+
+          if (name.rfind("Tesla ", 0) == 0 && name.length() == 12) {
+            is_tesla_format = true;
+            for (int i = 6; i < 12; ++i) {
+              if (!isdigit(name[i])) {
+                is_tesla_format = false;
+                break;
+              }
+            }
+          }
+
+          if (is_tesla_format ||
+              (!name.empty() && name.front() == 'S' && name.back() == 'C' && name.length() == 18)) {
+            ESP_LOGI("ble_adv", "Tesla found: MAC=%s Name=%s",
+              x.address_str().c_str(), name.c_str());
+          }
