@@ -29,6 +29,7 @@ packages:
   common: !include packages/common.yml
   project: !include packages/project.yml
   client: !include packages/client.yml
+  language_zh: !include packages/language_zh.yml
 
 api:
   encryption:

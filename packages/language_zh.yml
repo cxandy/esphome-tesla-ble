@@ -1,0 +1,264 @@
+# 引入此文件会将 ESPHome 实体名称和状态文本本地化为中文：
+# - 实体名称使用“中文（原英文名）”形式
+# - 部分状态值（充电状态、挡位、车门状态等）翻译为中文
+#
+# 说明：ESPHome 会把实体名称转换为 ASCII 的 object_id 来区分实体。
+# 纯中文名称会被转换成一串下划线，导致同一平台下的实体重名冲突，
+# 因此名称末尾保留括号中的原英文标识，确保实体 ID 唯一且可读。
+
+tesla_ble_vehicle:
+  is_asleep:
+    name: "车辆休眠 (Asleep)"
+  is_user_present:
+    name: "车内有人 (User present)"
+  is_unlocked:
+    name: "车门状态 (Doors)"
+  is_charge_flap_open:
+    name: "充电口盖 (Charge flap)"
+  front_driver_door_closure_state:
+    name: "主驾车门状态 (Driver door)"
+    filters:
+      - substitute:
+          - "CLOSED -> 已关闭"
+          - "OPEN -> 已打开"
+          - "AJAR -> 虚掩"
+          - "UNKNOWN -> 未知"
+          - "FAILED_UNLATCH -> 解扣失败"
+          - "OPENING -> 打开中"
+          - "CLOSING -> 关闭中"
+          - "UNKNOWN_STATE -> 未知状态"
+  is_boot_open:
+    name: "后备箱 (Boot)"
+  is_frunk_open:
+    name: "前备箱 (Frunk)"
+  shift_state:
+    name: "挡位 (Shift state)"
+    filters:
+      - substitute:
+          - "Invalid -> 无效"
+          - "SNA -> 不可用"
+          - "Shift state look up error -> 查询失败"
+          - "Unknown -> 未知"
+  defrost_state:
+    name: "除霜状态 (Defrost state)"
+    filters:
+      - substitute:
+          - "Off -> 关闭"
+          - "Normal -> 普通"
+          - "Max -> 最大"
+          - "Unknown -> 未知"
+  charge_state:
+    name: "电池电量 (Battery level)"
+  odometer:
+    name: "总里程 (Odometer)"
+  charge_current:
+    name: "充电电流 (Charge current)"
+  charge_voltage:
+    name: "充电电压 (Charge voltage)"
+  charge_power:
+    name: "充电功率 (Charge power)"
+  charge_energy_added:
+    name: "充电量 (Energy added)"
+  charge_distance_added:
+    name: "充电增加续航 (Distance added)"
+  max_soc:
+    name: "充电上限 (Charge limit)"
+  max_amps:
+    name: "电流上限 (Current limit)"
+  mins_to_limit:
+    name: "距充电完成 (Minutes to limit)"
+  battery_range:
+    name: "续航里程 (Range)"
+  charging_state:
+    name: "充电状态 (Charging state)"
+    filters:
+      - substitute:
+          - "Unknown -> 未知"
+          - "Disconnected -> 未连接"
+          - "No Power -> 无电源"
+          - "Starting -> 启动中"
+          - "Charging -> 充电中"
+          - "Complete -> 已完成"
+          - "Stopped -> 已停止"
+          - "Calibrating -> 校准中"
+  charge_port_latch_state:
+    name: "充电口锁止状态 (Charge port latch)"
+    filters:
+      - substitute:
+          - "SNA -> 不可用"
+          - "Disengaged -> 未锁止"
+          - "Engaged -> 已锁止"
+          - "Blocking -> 阻挡"
+          - "Unknown -> 未知"
+  last_update:
+    name: "最后更新时间 (Last update)"
+  is_climate_on:
+    name: "空调 (Climate)"
+  internal_temp:
+    name: "车内温度 (Interior temp)"
+  external_temp:
+    name: "车外温度 (Exterior temp)"
+  windows_state:
+    name: "车窗 (Windows)"
+  tpms_pressure_fl:
+    name: "胎压 左前 (Tyre pressure FL)"
+  tpms_pressure_fr:
+    name: "胎压 右前 (Tyre pressure FR)"
+  tpms_pressure_rl:
+    name: "胎压 左后 (Tyre pressure RL)"
+  tpms_pressure_rr:
+    name: "胎压 右后 (Tyre pressure RR)"
+  ble_disconnected_time:
+    name: "BLE 断开时长 (BLE disconnected time)"
+  charger_phases:
+    name: "充电相数 (Charger phases)"
+  charge_rate:
+    name: "充电速度 (Charge rate)"
+  driver_temp:
+    name: "空调设定温度 (Climate temperature)"
+  software_update_available:
+    name: "有软件更新 (Software update available)"
+  software_update_state:
+    name: "软件更新状态 (Software update state)"
+    filters:
+      - substitute:
+          - "Installing -> 安装中"
+          - "Scheduled -> 已计划"
+          - "Available -> 有可用更新"
+          - "Downloading Wi-Fi wait -> 等待 Wi-Fi 下载"
+          - "Downloading -> 下载中"
+          - "No update available -> 无可用更新"
+          - "Unknown -> 未知"
+  software_update_version:
+    name: "软件更新版本 (Software update version)"
+    filters:
+      - substitute:
+          - "Unknown -> 未知"
+  software_update_download_progress:
+    name: "软件更新下载进度 (Software update download progress)"
+  software_update_install_progress:
+    name: "软件更新安装进度 (Software update install progress)"
+
+button:
+  - id: !extend ble_pair
+    name: "配对 BLE 钥匙 (Pair BLE key)"
+  - id: !extend btn_wake_up
+    name: "唤醒车辆 (Wake up)"
+  - id: !extend btn_flash_light
+    name: "闪灯 (Flash light)"
+  - id: !extend btn_sound_horn
+    name: "鸣笛 (Sound horn)"
+  - id: !extend btn_unlock_charge_port
+    name: "解锁充电口 (Unlock charge port)"
+  - id: !extend btn_unlatch_driver_door
+    name: "主驾车门解扣 (Unlatch driver door)"
+  - id: !extend btn_media_play
+    name: "播放／暂停 (Media play-pause)"
+  - id: !extend btn_media_next_track
+    name: "下一曲 (Next track)"
+  - id: !extend btn_media_previous_track
+    name: "上一曲 (Previous track)"
+  - id: !extend btn_get_charge_schedule_state
+    name: "获取充电计划 (Get charge schedules)"
+  - id: !extend btn_regenerate_key
+    name: "重新生成钥匙 (Regenerate key)"
+  - id: !extend btn_force_data_update
+    name: "强制刷新数据 (Force data update)"
+  - id: !extend esphome_tesla_ble_restart
+    name: "重启设备 (Restart)"
+
+sensor:
+  - id: !extend esphome_tesla_ble_wifi_signal
+    name: "Wi-Fi 信号 (WiFi Signal)"
+  - id: !extend esphome_tesla_ble_uptime
+    name: "运行时间 (Uptime)"
+  - id: !extend ble_signal
+    name: "BLE 信号强度 (BLE Signal)"
+  - id: !extend charge_power_calculated
+    name: "计算充电功率 (Charge power calculated)"
+
+binary_sensor:
+  - id: !extend esphome_tesla_ble_status
+    name: "设备在线 (Status)"
+  - id: !extend esphome_tesla_ble_ble_status
+    name: "车辆蓝牙在线 (BLE Status)"
+
+text_sensor:
+  - id: !extend esphome_tesla_ble_version
+    name: "固件版本 (Version)"
+  - id: !extend esphome_tesla_ble_ip_address
+    name: "IP 地址 (IP Address)"
+
+switch:
+  - id: !extend sw_charger
+    name: "充电 (Charger)"
+  - id: !extend sw_sentry_mode
+    name: "哨兵模式 (Sentry mode)"
+  - id: !extend sw_climate
+    name: "空调 (Climate)"
+  - id: !extend sw_steering_wheel_heat
+    name: "方向盘加热 (Steering wheel heat)"
+  - id: !extend sw_low_power_mode
+    name: "低功耗模式 (Low power mode)"
+  - id: !extend sw_keep_accessory_power_on
+    name: "保持附件供电 (Keep accessory power)"
+  - id: !extend sw_defrost_car
+    name: "车辆除霜 (Defrost car)"
+  - id: !extend fast_poll_if_unlocked
+    name: "解锁时快速轮询 (Fast poll if unlocked)"
+  - id: !extend wake_on_boot
+    name: "启动时唤醒车辆 (Wake on boot)"
+  - id: !extend sw_ble_connection
+    name: "BLE 连接 (BLE Connection)"
+
+lock:
+  - id: !extend lock_car
+    name: "车辆门锁 (Lock car)"
+
+cover:
+  - id: !extend cov_vent
+    name: "车窗通风 (Vent)"
+  - id: !extend cov_charge_port
+    name: "充电口盖 (Charge port)"
+  - id: !extend cov_boot
+    name: "后备箱 (Boot)"
+  - id: !extend cov_frunk
+    name: "前备箱 (Frunk)"
+
+number:
+  - id: !extend charging_amps
+    name: "充电电流 (Charging amps)"
+  - id: !extend charging_limit
+    name: "充电上限 (Charging limit)"
+  - id: !extend set_climate_temp
+    name: "空调温度 (Climate temperature)"
+  - id: !extend post_wake_poll_time
+    name: "唤醒后轮询时长 (Post wake poll time)"
+  - id: !extend poll_data_period
+    name: "数据轮询周期 (Poll data period)"
+  - id: !extend poll_asleep_period
+    name: "休眠轮询周期 (Poll asleep period)"
+  - id: !extend poll_charging_period
+    name: "充电轮询周期 (Poll charging period)"
+  - id: !extend ble_disconnected_min_time
+    name: "BLE 断开判定时长 (BLE disconnect min time)"
+
+text:
+  - id: !extend del_charging_schedule
+    name: "删除充电计划 (Delete charging schedule)"
+
+select:
+  - id: !extend sel_cabin_overheat_protection
+    name: "座舱过热保护 (Cabin overheat protection)"
+  - id: !extend sel_cabin_overheat_limit
+    name: "座舱过热保护阈值 (Cabin overheat limit)"
+  - id: !extend sel_seat_heater_front_left
+    name: "主驾座椅加热 (Front left seat heater)"
+  - id: !extend sel_seat_heater_front_right
+    name: "副驾座椅加热 (Front right seat heater)"
+  - id: !extend sel_seat_heater_rear_left
+    name: "后排左座椅加热 (Rear left seat heater)"
+  - id: !extend sel_seat_heater_rear_center
+    name: "后排中座椅加热 (Rear center seat heater)"
+  - id: !extend sel_seat_heater_rear_right
+    name: "后排右座椅加热 (Rear right seat heater)"
