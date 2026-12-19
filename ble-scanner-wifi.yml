@@ -3,7 +3,7 @@
 # Flash this to an ESP32, power it near the car, then connect your phone to
 # the Wi-Fi access point created by the ESP32:
 #   SSID: Tesla-BLE-Scanner
-#   Password: teslablescan
+#   Password: (none, open network)
 #
 # Open http://192.168.4.1/ and tap Logs (or open http://192.168.4.1/logs).
 # Wake the car with the Tesla app and look for:
@@ -25,7 +25,6 @@ logger:
 wifi:
   ap:
     ssid: "Tesla-BLE-Scanner"
-    password: "teslablescan"
 
 captive_portal:
 
