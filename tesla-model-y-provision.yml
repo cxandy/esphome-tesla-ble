@@ -12,7 +12,7 @@
 # password.
 
 substitutions:
-  friendly_name: Tesla Model Y
+  friendly_name: "特斯拉 Model Y"
   device_name: tesla-model-y
   device_description: Tesla Model Y Juniper BLE controller (Wi-Fi provisioned after flashing)
   charging_amps_max: "32"

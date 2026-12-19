@@ -1910,26 +1910,26 @@ namespace esphome
                                   [&]() {
                                           switch (climate_state.optional_cabin_overheat_protection.cabin_overheat_protection)
                                           {
-                                            case CarServer_ClimateState_CabinOverheatProtection_E_CabinOverheatProtectionOff:     return std::string ("Off");
-                                            case CarServer_ClimateState_CabinOverheatProtection_E_CabinOverheatProtectionOn:      return std::string ("On");
-                                            case CarServer_ClimateState_CabinOverheatProtection_E_CabinOverheatProtectionFanOnly: return std::string ("Fan");
-                                            default: return std::string ("Unknown");
+                                            case CarServer_ClimateState_CabinOverheatProtection_E_CabinOverheatProtectionOff:     return std::string ("关闭");
+                                            case CarServer_ClimateState_CabinOverheatProtection_E_CabinOverheatProtectionOn:      return std::string ("开启");
+                                            case CarServer_ClimateState_CabinOverheatProtection_E_CabinOverheatProtectionFanOnly: return std::string ("仅风扇");
+                                            default: return std::string ("未知");
                                           }
                                         }, "cabin overheat status");
             publish_which_sensor (climate_state.which_optional_cop_activation_temperature, cabin_overheat_temp_select_,
                                   [&]() {
                                           switch (climate_state.optional_cop_activation_temperature.cop_activation_temperature)
                                           {
-                                            case CarServer_ClimateState_CopActivationTemp_CopActivationTempLow:    return std::string ("Low");
-                                            case CarServer_ClimateState_CopActivationTemp_CopActivationTempMedium: return std::string ("Medium");
-                                            case CarServer_ClimateState_CopActivationTemp_CopActivationTempHigh:   return std::string ("High");
-                                            default: return std::string ("Unknown");
+                                            case CarServer_ClimateState_CopActivationTemp_CopActivationTempLow:    return std::string ("低");
+                                            case CarServer_ClimateState_CopActivationTemp_CopActivationTempMedium: return std::string ("中");
+                                            case CarServer_ClimateState_CopActivationTemp_CopActivationTempHigh:   return std::string ("高");
+                                            default: return std::string ("未知");
                                           }
                                         }, "cabin overheat temperature");
             // Front left: Auto takes precedence over the numeric heater level.
             if (climate_state.which_optional_auto_seat_climate_left && climate_state.optional_auto_seat_climate_left.auto_seat_climate_left)
             {
-              publish_if (seat_heater_front_left_select_, "Auto");
+              publish_if (seat_heater_front_left_select_, "自动");
             }
             else
             {
@@ -1939,7 +1939,7 @@ namespace esphome
             // Front right: Auto takes precedence over the numeric heater level.
             if (climate_state.which_optional_auto_seat_climate_right && climate_state.optional_auto_seat_climate_right.auto_seat_climate_right)
             {
-              publish_if (seat_heater_front_right_select_, "Auto");
+              publish_if (seat_heater_front_right_select_, "自动");
             }
             else
             {

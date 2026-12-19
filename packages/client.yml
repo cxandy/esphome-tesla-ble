@@ -758,22 +758,22 @@ select:
     id: sel_cabin_overheat_protection
     icon: mdi:heat-wave
     options:
-      - "Off"
-      - "On"
-      - "Fan"
-      - "Unknown"
-    initial_option: "Unknown"
+      - "关闭"
+      - "开启"
+      - "仅风扇"
+      - "未知"
+    initial_option: "未知"
     set_action:
       - lambda: |-
           int param = 0;
-          if (x != "Unknown")
+          if (x != "未知")
           {
-            //if (x == "Off") // do nothing as param = 0
-            if (x == "On")
+            //if (x == "关闭") // do nothing as param = 0
+            if (x == "开启")
             {
               param = CarServer_SetCabinOverheatProtectionAction_on_tag;
             }
-            else if (x == "Fan")
+            else if (x == "仅风扇")
             {
               param = CarServer_SetCabinOverheatProtectionAction_fan_only_tag;
             }
@@ -786,25 +786,25 @@ select:
     id: sel_cabin_overheat_limit
     icon: mdi:thermometer-lines
     options:
-      - "Low"
-      - "Medium"
-      - "High"
-      - "Unknown"
-    initial_option: "Unknown"
+      - "低"
+      - "中"
+      - "高"
+      - "未知"
+    initial_option: "未知"
     set_action:
       - lambda: |-
           int param = 0;
-          if (x != "Unknown")
+          if (x != "未知")
           {
-            if (x == "Low")
+            if (x == "低")
             {
               param = CarServer_ClimateState_CopActivationTemp_CopActivationTempLow;
             }
-            else if (x == "Medium")
+            else if (x == "中")
             {
               param = CarServer_ClimateState_CopActivationTemp_CopActivationTempMedium;
             }
-            else if (x == "High")
+            else if (x == "高")
             {
               param = CarServer_ClimateState_CopActivationTemp_CopActivationTempHigh ;
             }
@@ -817,13 +817,13 @@ select:
     id: sel_seat_heater_front_left
     icon: mdi:car-seat-heater
     options: &seat_heater_options_front
-      - "Off"
-      - "Low"
-      - "Medium"
-      - "High"
-      - "Auto"
-      - "Unknown"
-    initial_option: "Unknown"
+      - "关闭"
+      - "低"
+      - "中"
+      - "高"
+      - "自动"
+      - "未知"
+    initial_option: "未知"
     set_action:
       - script.execute:
           id: set_seat_heater
@@ -837,7 +837,7 @@ select:
     id: sel_seat_heater_front_right
     icon: mdi:car-seat-heater
     options: *seat_heater_options_front
-    initial_option: "Unknown"
+    initial_option: "未知"
     set_action:
       - script.execute:
           id: set_seat_heater
@@ -851,12 +851,12 @@ select:
     id: sel_seat_heater_rear_left
     icon: mdi:car-seat-heater
     options: &seat_heater_options_rear
-      - "Off"
-      - "Low"
-      - "Medium"
-      - "High"
-      - "Unknown"
-    initial_option: "Unknown"
+      - "关闭"
+      - "低"
+      - "中"
+      - "高"
+      - "未知"
+    initial_option: "未知"
     set_action:
       - script.execute:
           id: set_seat_heater
@@ -870,7 +870,7 @@ select:
     id: sel_seat_heater_rear_center
     icon: mdi:car-seat-heater
     options: *seat_heater_options_rear
-    initial_option: "Unknown"
+    initial_option: "未知"
     set_action:
       - script.execute:
           id: set_seat_heater
@@ -884,7 +884,7 @@ select:
     id: sel_seat_heater_rear_right
     icon: mdi:car-seat-heater
     options: *seat_heater_options_rear
-    initial_option: "Unknown"
+    initial_option: "未知"
     set_action:
       - script.execute:
           id: set_seat_heater
@@ -933,14 +933,14 @@ script:
     then:
       - if:
           condition:
-            lambda: 'return level != "Off" && level != "Unknown" && !id(is_climate_on).state;'
+            lambda: 'return level != "关闭" && level != "未知" && !id(is_climate_on).state;'
           then:
             - switch.turn_on: sw_climate
 
       - lambda: |-
-          if (level == "Unknown") return;
+          if (level == "未知") return;
 
-          if (level == "Auto" && auto_position >= 0) {
+          if (level == "自动" && auto_position >= 0) {
             id(tesla_ble_vehicle_id)->sendCarServerVehicleActionMessage(
               tesla_ble_vehicle::BLE_CarServer_VehicleAction::SET_AUTO_SEAT_CLIMATE,
               1, auto_position);
@@ -949,11 +949,11 @@ script:
 
           int heater_level = CarServer_HvacSeatHeaterActions_HvacSeatHeaterAction_SEAT_HEATER_OFF_tag;
 
-          if (level == "Low")
+          if (level == "低")
             heater_level = CarServer_HvacSeatHeaterActions_HvacSeatHeaterAction_SEAT_HEATER_LOW_tag;
-          else if (level == "Medium")
+          else if (level == "中")
             heater_level = CarServer_HvacSeatHeaterActions_HvacSeatHeaterAction_SEAT_HEATER_MED_tag;
-          else if (level == "High")
+          else if (level == "高")
             heater_level = CarServer_HvacSeatHeaterActions_HvacSeatHeaterAction_SEAT_HEATER_HIGH_tag;
 
           id(tesla_ble_vehicle_id)->sendCarServerVehicleActionMessage(

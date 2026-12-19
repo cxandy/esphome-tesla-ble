@@ -413,19 +413,19 @@ namespace esphome
                 for (auto* s : binary_sensors_)
                     if (s) s->invalidate_state();
                 if (cabin_overheat_select_)
-                    cabin_overheat_select_->publish_state("Unknown");
+                    cabin_overheat_select_->publish_state("未知");
                 if (cabin_overheat_temp_select_)
-                    cabin_overheat_temp_select_->publish_state("Unknown");
+                    cabin_overheat_temp_select_->publish_state("未知");
                 if (seat_heater_front_left_select_)
-                    seat_heater_front_left_select_->publish_state("Unknown");
+                    seat_heater_front_left_select_->publish_state("未知");
                 if (seat_heater_front_right_select_)
-                    seat_heater_front_right_select_->publish_state("Unknown");
+                    seat_heater_front_right_select_->publish_state("未知");
                 if (seat_heater_rear_left_select_)
-                    seat_heater_rear_left_select_->publish_state("Unknown");
+                    seat_heater_rear_left_select_->publish_state("未知");
                 if (seat_heater_rear_center_select_)
-                    seat_heater_rear_center_select_->publish_state("Unknown");
+                    seat_heater_rear_center_select_->publish_state("未知");
                 if (seat_heater_rear_right_select_)
-                    seat_heater_rear_right_select_->publish_state("Unknown");
+                    seat_heater_rear_right_select_->publish_state("未知");
                 infotainment_state_unknown_ = true;
             }
             template<typename E>
@@ -502,10 +502,10 @@ namespace esphome
             }
             inline static constexpr std::array<std::pair<int, const char*>, 4> SEAT_HEATER_LEVEL_MAP {{
                 // The car reports seat heater levels as plain integers in ClimateState (there are no tag constants for them)
-                {0, "Off"},
-                {1, "Low"},
-                {2, "Medium"},
-                {3, "High"},
+                {0, "关闭"},
+                {1, "低"},
+                {2, "中"},
+                {3, "高"},
             }};
             std::string lookup_seat_heater_level (int level)
             {
@@ -514,7 +514,7 @@ namespace esphome
                     if (map_level == level)
                         return label;
                 }
-                return "Unknown"; // Must be one of the select's options
+                return "未知"; // Must be one of the select's options
             }
             inline static constexpr std::pair<int, const char*> SHIFT_MAP[] = {
                 {CarServer_ShiftState_Invalid_tag,  "Invalid"},

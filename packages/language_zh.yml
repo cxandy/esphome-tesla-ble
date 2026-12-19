@@ -18,7 +18,7 @@ tesla_ble_vehicle:
   front_driver_door_closure_state:
     name: "主驾车门状态 (Driver door)"
     filters:
-      - substitute:
+      - map:
           - "CLOSED -> 已关闭"
           - "OPEN -> 已打开"
           - "AJAR -> 虚掩"
@@ -34,7 +34,7 @@ tesla_ble_vehicle:
   shift_state:
     name: "挡位 (Shift state)"
     filters:
-      - substitute:
+      - map:
           - "Invalid -> 无效"
           - "SNA -> 不可用"
           - "Shift state look up error -> 查询失败"
@@ -42,10 +42,11 @@ tesla_ble_vehicle:
   defrost_state:
     name: "除霜状态 (Defrost state)"
     filters:
-      - substitute:
+      - map:
           - "Off -> 关闭"
           - "Normal -> 普通"
           - "Max -> 最大"
+          - "Defrost state look up error -> 查询失败"
           - "Unknown -> 未知"
   charge_state:
     name: "电池电量 (Battery level)"
@@ -72,7 +73,7 @@ tesla_ble_vehicle:
   charging_state:
     name: "充电状态 (Charging state)"
     filters:
-      - substitute:
+      - map:
           - "Unknown -> 未知"
           - "Disconnected -> 未连接"
           - "No Power -> 无电源"
@@ -81,17 +82,41 @@ tesla_ble_vehicle:
           - "Complete -> 已完成"
           - "Stopped -> 已停止"
           - "Calibrating -> 校准中"
+          - "Charging state look up error -> 查询失败"
   charge_port_latch_state:
     name: "充电口锁止状态 (Charge port latch)"
     filters:
-      - substitute:
+      - map:
           - "SNA -> 不可用"
           - "Disengaged -> 未锁止"
           - "Engaged -> 已锁止"
           - "Blocking -> 阻挡"
+          - "Charge port latch state look up error -> 查询失败"
           - "Unknown -> 未知"
   last_update:
     name: "最后更新时间 (Last update)"
+    filters:
+      - substitute:
+          - "Unknown -> 未知"
+          - "Mon -> 周一"
+          - "Tue -> 周二"
+          - "Wed -> 周三"
+          - "Thu -> 周四"
+          - "Fri -> 周五"
+          - "Sat -> 周六"
+          - "Sun -> 周日"
+          - "Jan -> 1月"
+          - "Feb -> 2月"
+          - "Mar -> 3月"
+          - "Apr -> 4月"
+          - "May -> 5月"
+          - "Jun -> 6月"
+          - "Jul -> 7月"
+          - "Aug -> 8月"
+          - "Sep -> 9月"
+          - "Oct -> 10月"
+          - "Nov -> 11月"
+          - "Dec -> 12月"
   is_climate_on:
     name: "空调 (Climate)"
   internal_temp:
@@ -121,7 +146,7 @@ tesla_ble_vehicle:
   software_update_state:
     name: "软件更新状态 (Software update state)"
     filters:
-      - substitute:
+      - map:
           - "Installing -> 安装中"
           - "Scheduled -> 已计划"
           - "Available -> 有可用更新"
@@ -132,7 +157,7 @@ tesla_ble_vehicle:
   software_update_version:
     name: "软件更新版本 (Software update version)"
     filters:
-      - substitute:
+      - map:
           - "Unknown -> 未知"
   software_update_download_progress:
     name: "软件更新下载进度 (Software update download progress)"
